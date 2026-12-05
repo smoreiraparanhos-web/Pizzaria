@@ -1,9 +1,9 @@
 // Ponto de entrada: cada módulo cuida de uma parte da página.
-import { prepararLinksGerais } from './whatsapp.js?v=1';
-import { iniciarSacola } from './sacola.js?v=1';
-import { iniciarHorario } from './horario.js?v=1';
-import { iniciarVitrine, iniciarAtalhoDaSacola } from './vitrine.js?v=1';
-import { iniciarEfeitos } from './efeitos.js?v=1';
+import { prepararLinksGerais } from './whatsapp.js?v=2';
+import { iniciarSacola } from './sacola.js?v=2';
+import { iniciarHorario } from './horario.js?v=2';
+import { iniciarVitrine, iniciarAtalhoDaSacola } from './vitrine.js?v=2';
+import { iniciarEfeitos } from './efeitos.js?v=2';
 
 // Confirma ao script do <head> que os módulos carregaram. Sem isso, em 3 s ele mostra todo o
 // conteúdo sem animação, para nada ficar escondido se o JavaScript falhar.
