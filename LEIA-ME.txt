@@ -1,0 +1,48 @@
+LUME PIZZARIA — SITE DE DEMONSTRAÇÃO
+
+ATENÇÃO: negócio FICTÍCIO, criado para testar a skill site-negocio-local.
+Nome, endereço, preços e número de WhatsApp são ilustrativos. O número
+(55 00 0000-00000) não existe, de propósito, para nenhum teste chegar a
+uma pessoa real.
+
+SOBRE O NEGÓCIO (briefing)
+Nome:            Lume Pizzaria
+Tipo:            pizzaria de forno a lenha, entrega e retirada
+Local:           Rua das Oliveiras, 210, Vila Aurora (fictício)
+Por que escolher: massa de fermentação lenta e forno a lenha
+Ação do site:    fazer pedido pelo WhatsApp, com carrinho
+Horário:         terça a domingo, 18h às 23h30; segunda fechado
+Pagamento:       Pix, cartão, dinheiro
+Identidade:      cantina italiana de bairro: tijolo do forno, brasa,
+                 toalha xadrez, azulejo, papel creme do cardápio,
+                 vermelho tomate, verde manjericão
+Não pode ter:    avaliações inventadas (por isso o site não tem seção de
+                 avaliações até existirem avaliações reais)
+
+O QUE TEM NESTA PASTA
+index.html               página única
+privacidade.html         política de privacidade
+css/style.css            visual, organizado por seção na ordem da página
+js/main.js               ponto de entrada: liga os módulos
+js/whatsapp.js           número do WhatsApp e texto da mensagem do pedido
+js/sacola.js             sacola do pedido (só na memória da página)
+js/horario.js            horário de funcionamento e aviso aberto/fechado
+fonts/                   Fraunces e Outfit (licença SIL OFL)
+img/                     imagem de compartilhamento
+
+COMO MUDAR
+Cardápio e preços: index.html, seção "Cardápio". Cada tamanho é um botão
+                   com data-item, data-tamanho e o preço escrito nele; a
+                   sacola e a mensagem leem o preço desse texto.
+                   Mudou o menor/maior preço? Ajuste priceRange no <head>.
+Número/mensagem:   js/whatsapp.js (bloco CONFIGURE AQUI).
+Horário:           tabela "Onde fica", rodapé, JSON-LD do <head> e
+                   SEMANA em js/horario.js.
+
+DEPOIS DE MUDAR CSS OU JS
+Aumente o número ?v= em todos os lugares (index.html, privacidade.html e
+imports de js/main.js). Teste numa aba anônima.
+
+PROVISÓRIO
+Tudo: é uma demonstração. Fotos reais das pizzas substituiriam as
+ilustrações em SVG da abertura.
