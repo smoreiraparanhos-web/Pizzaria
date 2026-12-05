@@ -1,15 +1,20 @@
-// Lume Pizzaria (demonstração): ponto de entrada. Cada módulo cuida de uma parte da página.
+// Ponto de entrada: cada módulo cuida de uma parte da página.
 import { prepararLinksGerais } from './whatsapp.js?v=1';
 import { iniciarSacola } from './sacola.js?v=1';
 import { iniciarHorario } from './horario.js?v=1';
+import { iniciarVitrine, iniciarAtalhoDaSacola } from './vitrine.js?v=1';
+import { iniciarEfeitos } from './efeitos.js?v=1';
 
-// confirma ao script do <head> que os módulos carregaram; sem isso, em 3 s ele mostra tudo sem animação
+// Confirma ao script do <head> que os módulos carregaram. Sem isso, em 3 s ele mostra todo o
+// conteúdo sem animação, para nada ficar escondido se o JavaScript falhar.
 document.documentElement.dataset.modulos = 'ok';
 
-// os links do WhatsApp vêm primeiro: são a função principal da página
+// Os links do WhatsApp vêm primeiro: são a função principal da página.
 prepararLinksGerais();
 
-for (const iniciar of [iniciarSacola, iniciarHorario]) {
-  // um erro em uma parte não pode derrubar o resto da página
+// a sacola antes do horário (ela escuta o evento 'horario') e antes da vitrine (que usa os
+// botões do cardápio já preparados pela sacola)
+for (const iniciar of [iniciarSacola, iniciarHorario, iniciarVitrine, iniciarAtalhoDaSacola, iniciarEfeitos]) {
+  // um erro num módulo não pode derrubar o resto da página
   try { iniciar(); } catch (erro) { console.error(erro); }
 }

@@ -2,22 +2,23 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <!-- CSP: só recursos do próprio site. Ao mudar o script pequeno abaixo, gere o novo sha256 (LEIA-ME). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-5bQyKfRGejrFDYdUE4cIVnwUvpP7eEXoW67so6WFe2g='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Privacidade | Lume Pizzaria (demonstração)</title>
-  <meta name="description" content="Como o site da Lume Pizzaria trata seus dados: nada é guardado no site; o pedido vai direto para o WhatsApp.">
+  <meta name="description" content="Pizzaria fictícia de demonstração: massa de fermentação lenta, forno a lenha e pedido pronto pelo WhatsApp. Escolha o sabor, o tamanho e envie.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#1c120d">
+  <meta name="theme-color" content="#eeece7">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/antonio.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/figtree.woff2" crossorigin>
+  <!-- ?v=: aumente o número sempre que mudar o CSS ou o JS -->
   <link rel="stylesheet" href="css/style.css?v=1">
 </head>
 <body>
   <header class="topo">
-    <a class="marca" href="./">
-      <svg class="marca-chama" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 1c1 6 8 9 8 18a8 8 0 0 1-16 0c0-5 3-7 4-11 1 3 3 4 3 4S10 7 12 1z"/><path class="marca-chama-miolo" d="M12 15c.6 3 4 4 4 8a4 4 0 0 1-8 0c0-2.5 2-3.5 2.5-6 .5 1.5 1.5 2 1.5 2s-.4-2.4 0-4z"/></svg>
-      <span class="marca-nome">Lume <em>Pizzaria</em></span>
-    </a>
+    <a class="marca marca-texto" href="./">Lume <em>Pizzaria</em></a>
   </header>
   <main class="texto-legal">
     <h1 class="titulo">Privacidade</h1>
@@ -33,8 +34,7 @@
     <p><a class="link" href="./">← Voltar ao cardápio</a></p>
   </main>
   <footer class="rodape">
-    <p class="rodape-marca">Lume <em>Pizzaria</em></p>
-    <p class="rodape-base">Site de demonstração: negócio fictício.</p>
+    <p class="rodape-base">Lume Pizzaria · site de demonstração, com negócio fictício</p>
   </footer>
 </body>
 </html>
