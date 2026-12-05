@@ -1,40 +1,53 @@
-LUME PIZZARIA — SITE DE DEMONSTRAÇÃO
+NEGÓCIO FICTÍCIO — LUME PIZZARIA (versão 2), SITE DE DEMONSTRAÇÃO
 
-ATENÇÃO: negócio FICTÍCIO, criado para testar a skill site-negocio-local.
 Nome, endereço, preços e número de WhatsApp são ilustrativos. O número
 (55 00 0000-00000) não existe, de propósito, para nenhum teste chegar a
 uma pessoa real.
 
-SOBRE O NEGÓCIO (briefing)
-Nome:            Lume Pizzaria
-Tipo:            pizzaria de forno a lenha, entrega e retirada
-Local:           Rua das Oliveiras, 210, Vila Aurora (fictício)
-Por que escolher: massa de fermentação lenta e forno a lenha
-Ação do site:    fazer pedido pelo WhatsApp, com carrinho
-Horário:         terça a domingo, 18h às 23h30; segunda fechado
-Pagamento:       Pix, cartão, dinheiro
-Identidade:      cantina italiana de bairro: tijolo do forno, brasa,
-                 toalha xadrez, azulejo, papel creme do cardápio,
-                 vermelho tomate, verde manjericão
-Não pode ter:    avaliações inventadas (por isso o site não tem seção de
-                 avaliações até existirem avaliações reais)
+DIREÇÃO DE ARTE
+Bancada de pedra clara com ingredientes espalhados. A pizza nasce no pé
+da vitrine, com os sabores dispostos em arco à sua volta. Cada seção
+combina um fundo, uma voz tipográfica e um movimento:
+  vitrine ...... pedra clara · Antonio + Instrument itálica · a pizza gira
+                 e troca a cobertura ao escolher o sabor
+  placa ........ carvão e brasa · balança quando entra na tela
+  cardápio ..... lousa escura nos cartões · a pizza gira ao passar o mouse
+  receita ...... carvão · itálico grande · colagem de quadros
+  como pedir ... brasa · ícones em círculos creme · trilho que se desenha
+  onde fica .... pedra · entregador com rodas girando · rota no mapa
+  rodapé ....... ingredientes de novo, fechando como a vitrine abriu
+Fontes: Antonio (títulos), Instrument Serif itálica (ênfase), Figtree
+(texto) — todas no próprio site, licença SIL OFL (pasta fonts/).
+Ilustrações: todas em SVG dentro do index.html (um "sprite" de <symbol>
+reutilizado com <use>). Não há foto para baixar.
 
 O QUE TEM NESTA PASTA
-index.html               página única
-privacidade.html         política de privacidade
-css/style.css            visual, organizado por seção na ordem da página
-js/main.js               ponto de entrada: liga os módulos
-js/whatsapp.js           número do WhatsApp e texto da mensagem do pedido
-js/sacola.js             sacola do pedido (só na memória da página)
-js/horario.js            horário de funcionamento e aviso aberto/fechado
-fonts/                   Fraunces e Outfit (licença SIL OFL)
-img/                     imagem de compartilhamento
+index.html          página única
+privacidade.html    política de privacidade
+css/style.css       visual, na ordem da página (base, vitrine, sabores,
+                    seções, sacola)
+js/main.js          ponto de entrada: liga os módulos
+js/whatsapp.js      número do WhatsApp e texto da mensagem
+js/sacola.js        sacola do pedido (só na memória da página)
+js/horario.js       horário e aviso aberto/fechado
+js/vitrine.js       sabor + tamanho da abertura → preço e "pedir esta"
+js/efeitos.js       aparecer ao rolar e aba ativa do cardápio
+fonts/  img/        fontes e imagem de compartilhamento
+
+SEM JAVASCRIPT
+A escolha de sabor e tamanho na abertura funciona só com CSS (:has).
+A sacola precisa de JavaScript; sem ele, o cardápio mostra os preços e um
+link direto para o WhatsApp.
 
 COMO MUDAR
 Cardápio e preços: index.html, seção "Cardápio". Cada tamanho é um botão
                    com data-item, data-tamanho e o preço escrito nele; a
-                   sacola e a mensagem leem o preço desse texto.
-                   Mudou o menor/maior preço? Ajuste priceRange no <head>.
+                   abertura, a sacola e a mensagem leem o preço desse
+                   texto. Mudou o menor/maior preço? Ajuste priceRange no
+                   <head>.
+Sabores da abertura: cada sabor do arco precisa de um botão no cardápio
+                   com o mesmo data-item (o nome) para a "pedir esta"
+                   funcionar.
 Número/mensagem:   js/whatsapp.js (bloco CONFIGURE AQUI).
 Horário:           tabela "Onde fica", rodapé, JSON-LD do <head> e
                    SEMANA em js/horario.js.
@@ -44,5 +57,5 @@ Aumente o número ?v= em todos os lugares (index.html, privacidade.html e
 imports de js/main.js). Teste numa aba anônima.
 
 PROVISÓRIO
-Tudo: é uma demonstração. Fotos reais das pizzas substituiriam as
-ilustrações em SVG da abertura.
+Tudo: é uma demonstração. Com um cliente real, fotos das pizzas dele
+podem substituir as ilustrações dos cartões do cardápio.
