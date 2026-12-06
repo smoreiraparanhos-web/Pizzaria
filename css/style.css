@@ -105,7 +105,6 @@ section { position: relative; padding: clamp(4.5rem, 9vw, 7.5rem) var(--gutter);
 .botao-claro { background: var(--creme); color: var(--carvao); }
 .link { color: var(--brasa-escura); font-weight: 700; text-underline-offset: 3px; }
 
-.aviso-demo { padding: .4rem var(--gutter); background: var(--carvao); color: var(--creme); font-size: .82rem; font-weight: 600; letter-spacing: .02em; text-align: center; }
 
 /* ingredientes soltos: posição e tamanho em cada seção; flutuam devagar */
 .ing { position: absolute; z-index: 0; pointer-events: none; overflow: visible; }
